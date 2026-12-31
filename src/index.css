@@ -985,3 +985,88 @@ input[type="range"]::-webkit-slider-thumb:hover {
   margin-bottom: 14px;
 }
 
+/* OSS Footer & Document Viewer Modal */
+.app-footer {
+  margin-top: 28px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--panel-border);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-divider {
+  opacity: 0.45;
+}
+
+.footer-links,
+.doc-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-link-btn .material-icons-round {
+  font-size: 1rem;
+}
+
+.footer-link-btn:hover {
+  background: rgba(0, 229, 255, 0.08);
+  border-color: rgba(0, 229, 255, 0.35);
+  color: var(--text-primary);
+}
+
+.doc-modal {
+  width: 720px;
+  max-width: 94%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-modal .modal-body {
+  overflow-y: auto;
+}
+
+.doc-modal-content {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+

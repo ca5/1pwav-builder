@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import readmeText from '../README.md?raw';
+import licenseText from '../LICENSE?raw';
 
 
 // TypeScript Interface Declarations
@@ -552,6 +554,9 @@ export default function App() {
   const [tracks, setTracks] = useState<StemTrack[]>([]);
 
 
+
+  const repoUrl = import.meta.env.VITE_REPO_URL || 'https://github.com/ca5/1pwav-builder';
+  const [docModal, setDocModal] = useState<'readme' | 'license' | null>(null);
 
   const [generatorModal, setGeneratorModal] = useState<{
     isOpen: boolean;
@@ -2364,7 +2369,82 @@ export default function App() {
             </div>
           </div>
         </div>
+
+        {/* Footer with OSS Documentation & License Links */}
+        <footer className="app-footer">
+          <div className="footer-meta">
+            <span>1PWAV Builder v{version}</span>
+            <span className="footer-divider">•</span>
+            <span>MIT License</span>
+          </div>
+          <nav className="footer-links" aria-label="Documentation and License">
+            <button type="button" className="footer-link-btn" onClick={() => setDocModal('readme')}>
+              <span className="material-icons-round">description</span>
+              <span>README</span>
+            </button>
+            <button type="button" className="footer-link-btn" onClick={() => setDocModal('license')}>
+              <span className="material-icons-round">gavel</span>
+              <span>LICENSE</span>
+            </button>
+            <a className="footer-link-btn" href={repoUrl} target="_blank" rel="noopener noreferrer">
+              <span className="material-icons-round">code</span>
+              <span>GitHub</span>
+            </a>
+          </nav>
+        </footer>
       </div>
+
+      {/* README / LICENSE Viewer Modal */}
+      {docModal && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={docModal === 'readme' ? 'README.md' : 'LICENSE'}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setDocModal(null);
+          }}
+        >
+          <div className="modal glass-panel doc-modal">
+            <div className="modal-header">
+              <h3>
+                <span className="material-icons-round">
+                  {docModal === 'readme' ? 'description' : 'gavel'}
+                </span>
+                {docModal === 'readme' ? 'README.md' : 'MIT License'}
+              </h3>
+              <div className="doc-modal-actions">
+                <a
+                  className="footer-link-btn"
+                  href={docModal === 'readme' ? './README.md' : './LICENSE'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="material-icons-round">open_in_new</span>
+                  <span>Raw</span>
+                </a>
+                <a
+                  className="footer-link-btn"
+                  href={`${repoUrl}/blob/main/${docModal === 'readme' ? 'README.md' : 'LICENSE'}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="material-icons-round">code</span>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" className="btn icon-btn" onClick={() => setDocModal(null)} aria-label="閉じる">
+                  <span className="material-icons-round">close</span>
+                </button>
+              </div>
+            </div>
+            <div className="modal-body">
+              <pre className="doc-modal-content">
+                {docModal === 'readme' ? readmeText : licenseText}
+              </pre>
+            </div>
+          </div>
+        </div>
+      )}
 
 
 

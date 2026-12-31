@@ -2,7 +2,7 @@
 
 Web-based project editor and packer for **`.1pwav`** multi-track stem audio files.
 
-複数のステムオーディオ（WAV）を 1 本の多チャンネル WAV ファイル（`.1pwav`）にまとめ、テンポマップやトラックメタデータを `1pwv` カスタム RIFF チャンクへ埋め込んで書き出すブラウザ完結型の作成ツールです。
+複数のステムオーディオ（WAV）を 1 本の多チャンネル WAV ファイル（`.1pwav`）にまとめ、テンポマップやトラックメタデータを `1pwv` カスタム RIFF チャンクへ埋め込んで書き出すブラウザ完結型の作成ツールです。すべての音声処理はブラウザ上でローカル実行され、音声ファイルが外部サーバーへ送信されることはありません。
 
 ## Features
 
@@ -40,6 +40,14 @@ npm run build
 # Preview production build
 npm run preview
 ```
+
+## GitHub Pages Deployment
+
+このリポジトリは GitHub Actions（`.github/workflows/deploy-pages.yml`）による GitHub Pages 自動デプロイに対応しています。
+
+1. GitHub 上でリポジトリを作成し、`main` ブランチを push します。
+2. リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択します。
+3. `main` への push（または Actions タブからの手動実行）でテスト・ビルドが走り、Builder アプリ本体とあわせて `README.md` / `LICENSE` が GitHub Pages に公開されます。
 
 ## License
 

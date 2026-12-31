@@ -91,6 +91,21 @@ describe('1PWAV Builder React App tests', () => {
     expect(statDuration?.textContent).toBe('0:00');
     expect(statBeats?.textContent).toBe('0');
   });
+
+  it('should open README and LICENSE viewer modals from footer', () => {
+    const { getByRole, queryByRole } = render(<App />);
+
+    fireEvent.click(getByRole('button', { name: /README/i }));
+    const readmeDialog = getByRole('dialog', { name: 'README.md' });
+    expect(readmeDialog.textContent).toContain('# 1PWAV Builder');
+
+    fireEvent.click(getByRole('button', { name: '閉じる' }));
+    expect(queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(getByRole('button', { name: /LICENSE/i }));
+    const licenseDialog = getByRole('dialog', { name: 'LICENSE' });
+    expect(licenseDialog.textContent).toContain('MIT License');
+  });
 });
 
 describe('1PWAV Format Roundtrip', () => {
